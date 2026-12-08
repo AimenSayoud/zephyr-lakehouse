@@ -1,0 +1,13 @@
+city_id,city_name,country_code,country_name,nuts2_code,latitude,longitude,population_k
+amsterdam-nl,Amsterdam,NL,Netherlands,NL32,52.3676,4.9041,918
+rotterdam-nl,Rotterdam,NL,Netherlands,NL33,51.9244,4.4777,664
+berlin-de,Berlin,DE,Germany,DE30,52.5200,13.4050,3755
+munich-de,Munich,DE,Germany,DE21,48.1351,11.5820,1512
+poznan-pl,Poznan,PL,Poland,PL41,52.4064,16.9252,541
+warsaw-pl,Warsaw,PL,Poland,PL91,52.2297,21.0122,1861
+paris-fr,Paris,FR,France,FR10,48.8566,2.3522,2113
+lyon-fr,Lyon,FR,France,FRK2,45.7640,4.8357,522
+brussels-be,Brussels,BE,Belgium,BE10,50.8503,4.3517,1241
+vienna-at,Vienna,AT,Austria,AT13,48.2082,16.3738,1982
+zurich-ch,Zurich,CH,Switzerland,CH04,47.3769,8.5417,427
+luxembourg-lu,Luxembourg,LU,Luxembourg,LU00,49.6116,6.1319,132

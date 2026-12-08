@@ -1,0 +1,54 @@
+{
+  "pipeline": "zephyr-lakehouse",
+  "window": {
+    "start_date": "2025-07-01",
+    "end_date": "2025-07-14"
+  },
+  "bronze": {
+    "source": "Open-Meteo ERA5 Archive & European Air Quality API",
+    "start_date": "2025-07-01",
+    "end_date": "2025-07-14",
+    "regions_count": 12,
+    "partitions_written": 112,
+    "bronze_rows": 4032,
+    "generated_at_utc": "2026-12-08T15:00:54.377455+00:00"
+  },
+  "silver": {
+    "bronze_rows_read": 4032,
+    "duplicates_removed": 0,
+    "quarantined_rows": 0,
+    "silver_rows_written": 4032,
+    "partitions": [
+      "2025-07-01",
+      "2025-07-02",
+      "2025-07-03",
+      "2025-07-04",
+      "2025-07-05",
+      "2025-07-06",
+      "2025-07-07",
+      "2025-07-08",
+      "2025-07-09",
+      "2025-07-10",
+      "2025-07-11",
+      "2025-07-12",
+      "2025-07-13",
+      "2025-07-14"
+    ],
+    "silver_path": "/Users/aymen/Documents/zephyr-lakehouse/data/silver/eu_climate_hourly",
+    "quarantine_path": "/Users/aymen/Documents/zephyr-lakehouse/data/silver/eu_climate_quarantine"
+  },
+  "gold": {
+    "dim_region_rows": 12,
+    "fct_eu_climate_daily_rows": 168,
+    "mart_heat_pollution_alerts_rows": 108,
+    "peak_temp_c": 38.7,
+    "peak_temp_city": "Paris",
+    "peak_temp_date": "2025-07-01",
+    "mean_pm2_5_ugm3": 6.43
+  },
+  "dbt_quality_contracts": {
+    "total_tests": 22,
+    "passed": 22,
+    "failed": 0
+  }
+}

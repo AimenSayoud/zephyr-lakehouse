@@ -1,0 +1,20 @@
+name: zephyr_lakehouse
+version: "0.1.0"
+config-version: 2
+
+profile: zephyr_lakehouse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  zephyr_lakehouse:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

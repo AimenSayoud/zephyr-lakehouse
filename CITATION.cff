@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use zephyr-lakehouse in your work, please cite this repository."
+title: "zephyr-lakehouse: Medallion Data Lakehouse for European Climate & Air-Quality Telemetry"
+type: software
+authors:
+  - family-names: Sayoud
+    given-names: Aimen
+repository-code: "https://github.com/AimenSayoud/zephyr-lakehouse"
+url: "https://aimensayoud.github.io/zephyr-lakehouse/"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-08"
+keywords:
+  - data-engineering
+  - lakehouse
+  - pyspark
+  - apache-iceberg
+  - dbt
+  - apache-airflow
+  - terraform

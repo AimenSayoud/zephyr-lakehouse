@@ -1,0 +1,1782 @@
+{
+  "report": {
+    "pipeline": "zephyr-lakehouse",
+    "window": {
+      "start_date": "2025-07-01",
+      "end_date": "2025-07-14"
+    },
+    "bronze": {
+      "source": "Open-Meteo ERA5 Archive & European Air Quality API",
+      "start_date": "2025-07-01",
+      "end_date": "2025-07-14",
+      "regions_count": 12,
+      "partitions_written": 112,
+      "bronze_rows": 4032,
+      "generated_at_utc": "2026-12-08T15:00:54.377455+00:00"
+    },
+    "silver": {
+      "bronze_rows_read": 4032,
+      "duplicates_removed": 0,
+      "quarantined_rows": 0,
+      "silver_rows_written": 4032,
+      "partitions": [
+        "2025-07-01",
+        "2025-07-02",
+        "2025-07-03",
+        "2025-07-04",
+        "2025-07-05",
+        "2025-07-06",
+        "2025-07-07",
+        "2025-07-08",
+        "2025-07-09",
+        "2025-07-10",
+        "2025-07-11",
+        "2025-07-12",
+        "2025-07-13",
+        "2025-07-14"
+      ],
+      "silver_path": "/Users/aymen/Documents/zephyr-lakehouse/data/silver/eu_climate_hourly",
+      "quarantine_path": "/Users/aymen/Documents/zephyr-lakehouse/data/silver/eu_climate_quarantine"
+    },
+    "gold": {
+      "dim_region_rows": 12,
+      "fct_eu_climate_daily_rows": 168,
+      "mart_heat_pollution_alerts_rows": 108,
+      "peak_temp_c": 38.7,
+      "peak_temp_city": "Paris",
+      "peak_temp_date": "2025-07-01",
+      "mean_pm2_5_ugm3": 6.43
+    },
+    "dbt_quality_contracts": {
+      "total_tests": 22,
+      "passed": 22,
+      "failed": 0
+    }
+  },
+  "cities": [
+    {
+      "city_id": "vienna-at",
+      "city_name": "Vienna",
+      "country_code": "AT",
+      "country_name": "Austria",
+      "nuts2_code": "AT13",
+      "temp_max_peak_c": 37.3,
+      "temp_mean_c": 21.63,
+      "pm2_5_mean_ugm3": 5.06,
+      "european_aqi_max": 74.0,
+      "alert_days": 9,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 31.2,
+          "temp_mean_c": 25.35,
+          "pm2_5_mean_ugm3": 5.3,
+          "european_aqi_max": 49.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 33.8,
+          "temp_mean_c": 27.05,
+          "pm2_5_mean_ugm3": 6.15,
+          "european_aqi_max": 65.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 37.3,
+          "temp_mean_c": 28.33,
+          "pm2_5_mean_ugm3": 7.25,
+          "european_aqi_max": 74.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 27.3,
+          "temp_mean_c": 22.68,
+          "pm2_5_mean_ugm3": 5.03,
+          "european_aqi_max": 40.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 30.4,
+          "temp_mean_c": 23.87,
+          "pm2_5_mean_ugm3": 6.05,
+          "european_aqi_max": 62.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 33.8,
+          "temp_mean_c": 26.27,
+          "pm2_5_mean_ugm3": 6.88,
+          "european_aqi_max": 68.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 21.9,
+          "temp_mean_c": 19.16,
+          "pm2_5_mean_ugm3": 3.86,
+          "european_aqi_max": 38.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 18.4,
+          "temp_mean_c": 15.11,
+          "pm2_5_mean_ugm3": 2.55,
+          "european_aqi_max": 26.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 20.4,
+          "temp_mean_c": 16.55,
+          "pm2_5_mean_ugm3": 3.93,
+          "european_aqi_max": 29.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 19.7,
+          "temp_mean_c": 16.08,
+          "pm2_5_mean_ugm3": 3.84,
+          "european_aqi_max": 32.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 21.7,
+          "temp_mean_c": 17.72,
+          "pm2_5_mean_ugm3": 4.41,
+          "european_aqi_max": 36.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 22.8,
+          "temp_mean_c": 19.05,
+          "pm2_5_mean_ugm3": 4.3,
+          "european_aqi_max": 41.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 28.6,
+          "temp_mean_c": 22.25,
+          "pm2_5_mean_ugm3": 6.61,
+          "european_aqi_max": 63.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 29.5,
+          "temp_mean_c": 23.34,
+          "pm2_5_mean_ugm3": 4.75,
+          "european_aqi_max": 54.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "brussels-be",
+      "city_name": "Brussels",
+      "country_code": "BE",
+      "country_name": "Belgium",
+      "nuts2_code": "BE10",
+      "temp_max_peak_c": 36.2,
+      "temp_mean_c": 20.17,
+      "pm2_5_mean_ugm3": 7.84,
+      "european_aqi_max": 70.0,
+      "alert_days": 10,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 36.2,
+          "temp_mean_c": 30.26,
+          "pm2_5_mean_ugm3": 8.9,
+          "european_aqi_max": 68.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 33.4,
+          "temp_mean_c": 25.4,
+          "pm2_5_mean_ugm3": 11.78,
+          "european_aqi_max": 70.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 22.0,
+          "temp_mean_c": 18.21,
+          "pm2_5_mean_ugm3": 4.97,
+          "european_aqi_max": 38.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 25.6,
+          "temp_mean_c": 19.68,
+          "pm2_5_mean_ugm3": 8.72,
+          "european_aqi_max": 51.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 25.2,
+          "temp_mean_c": 19.9,
+          "pm2_5_mean_ugm3": 4.42,
+          "european_aqi_max": 31.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 18.5,
+          "temp_mean_c": 17.1,
+          "pm2_5_mean_ugm3": 3.45,
+          "european_aqi_max": 24.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 18.5,
+          "temp_mean_c": 15.58,
+          "pm2_5_mean_ugm3": 5.33,
+          "european_aqi_max": 41.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 18.1,
+          "temp_mean_c": 14.78,
+          "pm2_5_mean_ugm3": 5.74,
+          "european_aqi_max": 34.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 23.1,
+          "temp_mean_c": 17.67,
+          "pm2_5_mean_ugm3": 9.49,
+          "european_aqi_max": 46.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 25.7,
+          "temp_mean_c": 19.89,
+          "pm2_5_mean_ugm3": 12.95,
+          "european_aqi_max": 47.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 26.8,
+          "temp_mean_c": 20.95,
+          "pm2_5_mean_ugm3": 7.37,
+          "european_aqi_max": 41.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 26.6,
+          "temp_mean_c": 20.94,
+          "pm2_5_mean_ugm3": 6.59,
+          "european_aqi_max": 49.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 25.9,
+          "temp_mean_c": 20.9,
+          "pm2_5_mean_ugm3": 10.14,
+          "european_aqi_max": 42.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 25.2,
+          "temp_mean_c": 21.15,
+          "pm2_5_mean_ugm3": 9.89,
+          "european_aqi_max": 44.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "zurich-ch",
+      "city_name": "Zurich",
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "nuts2_code": "CH04",
+      "temp_max_peak_c": 33.6,
+      "temp_mean_c": 20.42,
+      "pm2_5_mean_ugm3": 6.28,
+      "european_aqi_max": 69.0,
+      "alert_days": 8,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 31.6,
+          "temp_mean_c": 25.81,
+          "pm2_5_mean_ugm3": 7.15,
+          "european_aqi_max": 67.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 33.6,
+          "temp_mean_c": 26.84,
+          "pm2_5_mean_ugm3": 7.86,
+          "european_aqi_max": 69.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 29.6,
+          "temp_mean_c": 23.9,
+          "pm2_5_mean_ugm3": 8.62,
+          "european_aqi_max": 63.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 26.2,
+          "temp_mean_c": 21.75,
+          "pm2_5_mean_ugm3": 8.36,
+          "european_aqi_max": 58.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 28.3,
+          "temp_mean_c": 22.92,
+          "pm2_5_mean_ugm3": 8.48,
+          "european_aqi_max": 63.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 27.6,
+          "temp_mean_c": 20.5,
+          "pm2_5_mean_ugm3": 5.4,
+          "european_aqi_max": 43.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 20.1,
+          "temp_mean_c": 15.82,
+          "pm2_5_mean_ugm3": 2.32,
+          "european_aqi_max": 24.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 16.1,
+          "temp_mean_c": 12.85,
+          "pm2_5_mean_ugm3": 3.48,
+          "european_aqi_max": 32.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 19.6,
+          "temp_mean_c": 15.39,
+          "pm2_5_mean_ugm3": 5.06,
+          "european_aqi_max": 38.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 22.9,
+          "temp_mean_c": 17.44,
+          "pm2_5_mean_ugm3": 6.2,
+          "european_aqi_max": 39.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 25.0,
+          "temp_mean_c": 19.22,
+          "pm2_5_mean_ugm3": 8.2,
+          "european_aqi_max": 58.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 26.1,
+          "temp_mean_c": 20.63,
+          "pm2_5_mean_ugm3": 6.86,
+          "european_aqi_max": 53.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 27.1,
+          "temp_mean_c": 21.94,
+          "pm2_5_mean_ugm3": 5.32,
+          "european_aqi_max": 39.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 25.0,
+          "temp_mean_c": 20.91,
+          "pm2_5_mean_ugm3": 4.67,
+          "european_aqi_max": 39.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "berlin-de",
+      "city_name": "Berlin",
+      "country_code": "DE",
+      "country_name": "Germany",
+      "nuts2_code": "DE30",
+      "temp_max_peak_c": 37.6,
+      "temp_mean_c": 20.49,
+      "pm2_5_mean_ugm3": 4.93,
+      "european_aqi_max": 68.0,
+      "alert_days": 6,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 32.8,
+          "temp_mean_c": 24.83,
+          "pm2_5_mean_ugm3": 5.23,
+          "european_aqi_max": 59.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 37.6,
+          "temp_mean_c": 30.18,
+          "pm2_5_mean_ugm3": 7.35,
+          "european_aqi_max": 68.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 29.1,
+          "temp_mean_c": 22.39,
+          "pm2_5_mean_ugm3": 4.91,
+          "european_aqi_max": 38.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 24.9,
+          "temp_mean_c": 19.81,
+          "pm2_5_mean_ugm3": 4.56,
+          "european_aqi_max": 37.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 28.7,
+          "temp_mean_c": 22.62,
+          "pm2_5_mean_ugm3": 5.57,
+          "european_aqi_max": 52.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 29.4,
+          "temp_mean_c": 23.54,
+          "pm2_5_mean_ugm3": 4.76,
+          "european_aqi_max": 40.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 24.7,
+          "temp_mean_c": 20.0,
+          "pm2_5_mean_ugm3": 3.58,
+          "european_aqi_max": 34.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 21.5,
+          "temp_mean_c": 17.77,
+          "pm2_5_mean_ugm3": 3.8,
+          "european_aqi_max": 29.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 21.4,
+          "temp_mean_c": 17.46,
+          "pm2_5_mean_ugm3": 3.71,
+          "european_aqi_max": 29.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 22.1,
+          "temp_mean_c": 17.71,
+          "pm2_5_mean_ugm3": 4.2,
+          "european_aqi_max": 31.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 21.9,
+          "temp_mean_c": 17.02,
+          "pm2_5_mean_ugm3": 4.84,
+          "european_aqi_max": 31.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 17.5,
+          "temp_mean_c": 15.85,
+          "pm2_5_mean_ugm3": 3.66,
+          "european_aqi_max": 28.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 21.6,
+          "temp_mean_c": 18.04,
+          "pm2_5_mean_ugm3": 5.08,
+          "european_aqi_max": 34.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 24.1,
+          "temp_mean_c": 19.68,
+          "pm2_5_mean_ugm3": 7.73,
+          "european_aqi_max": 53.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "munich-de",
+      "city_name": "Munich",
+      "country_code": "DE",
+      "country_name": "Germany",
+      "nuts2_code": "DE21",
+      "temp_max_peak_c": 34.4,
+      "temp_mean_c": 20.0,
+      "pm2_5_mean_ugm3": 6.18,
+      "european_aqi_max": 69.0,
+      "alert_days": 7,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 32.0,
+          "temp_mean_c": 26.81,
+          "pm2_5_mean_ugm3": 8.51,
+          "european_aqi_max": 68.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 34.4,
+          "temp_mean_c": 27.49,
+          "pm2_5_mean_ugm3": 7.77,
+          "european_aqi_max": 67.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 27.8,
+          "temp_mean_c": 23.45,
+          "pm2_5_mean_ugm3": 7.57,
+          "european_aqi_max": 69.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 24.6,
+          "temp_mean_c": 20.22,
+          "pm2_5_mean_ugm3": 8.17,
+          "european_aqi_max": 53.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 30.0,
+          "temp_mean_c": 23.04,
+          "pm2_5_mean_ugm3": 8.46,
+          "european_aqi_max": 68.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 27.0,
+          "temp_mean_c": 21.28,
+          "pm2_5_mean_ugm3": 6.51,
+          "european_aqi_max": 50.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 21.5,
+          "temp_mean_c": 16.97,
+          "pm2_5_mean_ugm3": 2.72,
+          "european_aqi_max": 29.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 15.5,
+          "temp_mean_c": 12.44,
+          "pm2_5_mean_ugm3": 3.97,
+          "european_aqi_max": 30.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 17.5,
+          "temp_mean_c": 13.99,
+          "pm2_5_mean_ugm3": 5.27,
+          "european_aqi_max": 36.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 21.4,
+          "temp_mean_c": 16.74,
+          "pm2_5_mean_ugm3": 6.9,
+          "european_aqi_max": 39.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 21.2,
+          "temp_mean_c": 16.96,
+          "pm2_5_mean_ugm3": 6.33,
+          "european_aqi_max": 35.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 24.8,
+          "temp_mean_c": 18.84,
+          "pm2_5_mean_ugm3": 4.98,
+          "european_aqi_max": 39.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 28.3,
+          "temp_mean_c": 21.51,
+          "pm2_5_mean_ugm3": 5.45,
+          "european_aqi_max": 40.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 23.2,
+          "temp_mean_c": 20.3,
+          "pm2_5_mean_ugm3": 3.92,
+          "european_aqi_max": 36.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "lyon-fr",
+      "city_name": "Lyon",
+      "country_code": "FR",
+      "country_name": "France",
+      "nuts2_code": "FRK2",
+      "temp_max_peak_c": 37.9,
+      "temp_mean_c": 23.74,
+      "pm2_5_mean_ugm3": 5.9,
+      "european_aqi_max": 72.0,
+      "alert_days": 10,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 36.9,
+          "temp_mean_c": 30.35,
+          "pm2_5_mean_ugm3": 9.44,
+          "european_aqi_max": 66.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 37.9,
+          "temp_mean_c": 30.69,
+          "pm2_5_mean_ugm3": 10.82,
+          "european_aqi_max": 72.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 30.3,
+          "temp_mean_c": 25.97,
+          "pm2_5_mean_ugm3": 7.86,
+          "european_aqi_max": 53.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 30.1,
+          "temp_mean_c": 24.79,
+          "pm2_5_mean_ugm3": 5.31,
+          "european_aqi_max": 52.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 31.0,
+          "temp_mean_c": 25.17,
+          "pm2_5_mean_ugm3": 5.42,
+          "european_aqi_max": 57.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 26.4,
+          "temp_mean_c": 20.17,
+          "pm2_5_mean_ugm3": 4.68,
+          "european_aqi_max": 36.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 24.3,
+          "temp_mean_c": 19.43,
+          "pm2_5_mean_ugm3": 3.47,
+          "european_aqi_max": 40.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 22.5,
+          "temp_mean_c": 17.89,
+          "pm2_5_mean_ugm3": 3.93,
+          "european_aqi_max": 35.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 24.6,
+          "temp_mean_c": 18.76,
+          "pm2_5_mean_ugm3": 4.81,
+          "european_aqi_max": 35.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 27.3,
+          "temp_mean_c": 21.32,
+          "pm2_5_mean_ugm3": 4.97,
+          "european_aqi_max": 39.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 29.9,
+          "temp_mean_c": 23.57,
+          "pm2_5_mean_ugm3": 5.73,
+          "european_aqi_max": 52.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 31.2,
+          "temp_mean_c": 25.22,
+          "pm2_5_mean_ugm3": 5.61,
+          "european_aqi_max": 50.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 32.4,
+          "temp_mean_c": 24.95,
+          "pm2_5_mean_ugm3": 4.62,
+          "european_aqi_max": 40.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 29.3,
+          "temp_mean_c": 24.07,
+          "pm2_5_mean_ugm3": 5.9,
+          "european_aqi_max": 70.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "paris-fr",
+      "city_name": "Paris",
+      "country_code": "FR",
+      "country_name": "France",
+      "nuts2_code": "FR10",
+      "temp_max_peak_c": 38.7,
+      "temp_mean_c": 21.8,
+      "pm2_5_mean_ugm3": 6.56,
+      "european_aqi_max": 72.0,
+      "alert_days": 10,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 38.7,
+          "temp_mean_c": 32.14,
+          "pm2_5_mean_ugm3": 10.35,
+          "european_aqi_max": 64.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 33.0,
+          "temp_mean_c": 25.06,
+          "pm2_5_mean_ugm3": 7.9,
+          "european_aqi_max": 67.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 25.9,
+          "temp_mean_c": 21.22,
+          "pm2_5_mean_ugm3": 5.94,
+          "european_aqi_max": 44.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 27.6,
+          "temp_mean_c": 21.35,
+          "pm2_5_mean_ugm3": 5.99,
+          "european_aqi_max": 59.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 26.9,
+          "temp_mean_c": 21.37,
+          "pm2_5_mean_ugm3": 4.56,
+          "european_aqi_max": 34.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 18.8,
+          "temp_mean_c": 16.93,
+          "pm2_5_mean_ugm3": 3.51,
+          "european_aqi_max": 23.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 18.6,
+          "temp_mean_c": 16.02,
+          "pm2_5_mean_ugm3": 3.69,
+          "european_aqi_max": 30.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 20.4,
+          "temp_mean_c": 16.44,
+          "pm2_5_mean_ugm3": 4.86,
+          "european_aqi_max": 33.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 24.2,
+          "temp_mean_c": 18.15,
+          "pm2_5_mean_ugm3": 9.27,
+          "european_aqi_max": 72.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 27.2,
+          "temp_mean_c": 21.02,
+          "pm2_5_mean_ugm3": 8.82,
+          "european_aqi_max": 61.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 29.5,
+          "temp_mean_c": 23.85,
+          "pm2_5_mean_ugm3": 7.87,
+          "european_aqi_max": 43.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 28.9,
+          "temp_mean_c": 23.83,
+          "pm2_5_mean_ugm3": 7.17,
+          "european_aqi_max": 45.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 31.1,
+          "temp_mean_c": 25.1,
+          "pm2_5_mean_ugm3": 6.52,
+          "european_aqi_max": 63.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 28.2,
+          "temp_mean_c": 22.74,
+          "pm2_5_mean_ugm3": 5.42,
+          "european_aqi_max": 38.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "GOOD_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "luxembourg-lu",
+      "city_name": "Luxembourg",
+      "country_code": "LU",
+      "country_name": "Luxembourg",
+      "nuts2_code": "LU00",
+      "temp_max_peak_c": 34.6,
+      "temp_mean_c": 19.37,
+      "pm2_5_mean_ugm3": 5.66,
+      "european_aqi_max": 78.0,
+      "alert_days": 6,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 33.5,
+          "temp_mean_c": 27.59,
+          "pm2_5_mean_ugm3": 8.15,
+          "european_aqi_max": 78.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 34.6,
+          "temp_mean_c": 27.53,
+          "pm2_5_mean_ugm3": 10.67,
+          "european_aqi_max": 78.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 23.2,
+          "temp_mean_c": 19.47,
+          "pm2_5_mean_ugm3": 4.35,
+          "european_aqi_max": 42.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 25.2,
+          "temp_mean_c": 19.42,
+          "pm2_5_mean_ugm3": 5.18,
+          "european_aqi_max": 43.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 25.0,
+          "temp_mean_c": 19.67,
+          "pm2_5_mean_ugm3": 4.45,
+          "european_aqi_max": 38.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 16.8,
+          "temp_mean_c": 15.03,
+          "pm2_5_mean_ugm3": 2.93,
+          "european_aqi_max": 28.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 18.0,
+          "temp_mean_c": 14.79,
+          "pm2_5_mean_ugm3": 3.57,
+          "european_aqi_max": 27.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 17.0,
+          "temp_mean_c": 13.05,
+          "pm2_5_mean_ugm3": 4.73,
+          "european_aqi_max": 32.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 21.6,
+          "temp_mean_c": 15.78,
+          "pm2_5_mean_ugm3": 6.01,
+          "european_aqi_max": 35.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 24.4,
+          "temp_mean_c": 18.11,
+          "pm2_5_mean_ugm3": 7.43,
+          "european_aqi_max": 45.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 24.5,
+          "temp_mean_c": 19.38,
+          "pm2_5_mean_ugm3": 5.63,
+          "european_aqi_max": 31.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 25.4,
+          "temp_mean_c": 19.6,
+          "pm2_5_mean_ugm3": 5.23,
+          "european_aqi_max": 32.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 27.2,
+          "temp_mean_c": 21.2,
+          "pm2_5_mean_ugm3": 5.34,
+          "european_aqi_max": 38.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 24.9,
+          "temp_mean_c": 20.52,
+          "pm2_5_mean_ugm3": 5.63,
+          "european_aqi_max": 50.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "amsterdam-nl",
+      "city_name": "Amsterdam",
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "nuts2_code": "NL32",
+      "temp_max_peak_c": 34.8,
+      "temp_mean_c": 18.93,
+      "pm2_5_mean_ugm3": 7.66,
+      "european_aqi_max": 92.0,
+      "alert_days": 14,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 34.8,
+          "temp_mean_c": 27.05,
+          "pm2_5_mean_ugm3": 11.09,
+          "european_aqi_max": 92.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 30.8,
+          "temp_mean_c": 21.8,
+          "pm2_5_mean_ugm3": 12.17,
+          "european_aqi_max": 75.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 19.8,
+          "temp_mean_c": 17.21,
+          "pm2_5_mean_ugm3": 5.08,
+          "european_aqi_max": 76.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 23.0,
+          "temp_mean_c": 18.65,
+          "pm2_5_mean_ugm3": 8.03,
+          "european_aqi_max": 68.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 20.4,
+          "temp_mean_c": 18.58,
+          "pm2_5_mean_ugm3": 6.12,
+          "european_aqi_max": 54.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 19.8,
+          "temp_mean_c": 17.53,
+          "pm2_5_mean_ugm3": 5.99,
+          "european_aqi_max": 63.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 18.2,
+          "temp_mean_c": 15.45,
+          "pm2_5_mean_ugm3": 6.64,
+          "european_aqi_max": 68.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 17.9,
+          "temp_mean_c": 14.98,
+          "pm2_5_mean_ugm3": 5.43,
+          "european_aqi_max": 63.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 20.8,
+          "temp_mean_c": 17.47,
+          "pm2_5_mean_ugm3": 6.91,
+          "european_aqi_max": 77.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 23.4,
+          "temp_mean_c": 18.68,
+          "pm2_5_mean_ugm3": 9.16,
+          "european_aqi_max": 73.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 24.1,
+          "temp_mean_c": 19.16,
+          "pm2_5_mean_ugm3": 7.81,
+          "european_aqi_max": 62.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 24.9,
+          "temp_mean_c": 19.37,
+          "pm2_5_mean_ugm3": 6.71,
+          "european_aqi_max": 64.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 23.4,
+          "temp_mean_c": 19.73,
+          "pm2_5_mean_ugm3": 6.93,
+          "european_aqi_max": 65.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 23.5,
+          "temp_mean_c": 19.38,
+          "pm2_5_mean_ugm3": 9.11,
+          "european_aqi_max": 62.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "rotterdam-nl",
+      "city_name": "Rotterdam",
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "nuts2_code": "NL33",
+      "temp_max_peak_c": 36.5,
+      "temp_mean_c": 19.42,
+      "pm2_5_mean_ugm3": 8.26,
+      "european_aqi_max": 84.0,
+      "alert_days": 14,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 36.5,
+          "temp_mean_c": 28.57,
+          "pm2_5_mean_ugm3": 10.95,
+          "european_aqi_max": 75.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 32.5,
+          "temp_mean_c": 23.08,
+          "pm2_5_mean_ugm3": 10.5,
+          "european_aqi_max": 78.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 21.1,
+          "temp_mean_c": 17.95,
+          "pm2_5_mean_ugm3": 4.32,
+          "european_aqi_max": 62.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 24.4,
+          "temp_mean_c": 19.56,
+          "pm2_5_mean_ugm3": 8.55,
+          "european_aqi_max": 79.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 21.4,
+          "temp_mean_c": 18.87,
+          "pm2_5_mean_ugm3": 6.06,
+          "european_aqi_max": 54.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 18.8,
+          "temp_mean_c": 17.29,
+          "pm2_5_mean_ugm3": 5.84,
+          "european_aqi_max": 59.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 18.1,
+          "temp_mean_c": 15.84,
+          "pm2_5_mean_ugm3": 5.24,
+          "european_aqi_max": 55.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 17.9,
+          "temp_mean_c": 15.17,
+          "pm2_5_mean_ugm3": 5.5,
+          "european_aqi_max": 70.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 21.8,
+          "temp_mean_c": 18.06,
+          "pm2_5_mean_ugm3": 6.65,
+          "european_aqi_max": 75.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 23.4,
+          "temp_mean_c": 18.87,
+          "pm2_5_mean_ugm3": 12.49,
+          "european_aqi_max": 84.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 24.0,
+          "temp_mean_c": 19.52,
+          "pm2_5_mean_ugm3": 8.65,
+          "european_aqi_max": 57.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 24.2,
+          "temp_mean_c": 19.47,
+          "pm2_5_mean_ugm3": 7.92,
+          "european_aqi_max": 50.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 23.3,
+          "temp_mean_c": 19.58,
+          "pm2_5_mean_ugm3": 9.28,
+          "european_aqi_max": 64.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 23.9,
+          "temp_mean_c": 20.0,
+          "pm2_5_mean_ugm3": 13.63,
+          "european_aqi_max": 68.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "poznan-pl",
+      "city_name": "Poznan",
+      "country_code": "PL",
+      "country_name": "Poland",
+      "nuts2_code": "PL41",
+      "temp_max_peak_c": 33.2,
+      "temp_mean_c": 20.07,
+      "pm2_5_mean_ugm3": 5.84,
+      "european_aqi_max": 64.0,
+      "alert_days": 6,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 27.8,
+          "temp_mean_c": 21.4,
+          "pm2_5_mean_ugm3": 6.96,
+          "european_aqi_max": 46.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 33.2,
+          "temp_mean_c": 26.03,
+          "pm2_5_mean_ugm3": 7.5,
+          "european_aqi_max": 60.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 29.2,
+          "temp_mean_c": 22.96,
+          "pm2_5_mean_ugm3": 6.58,
+          "european_aqi_max": 61.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 22.5,
+          "temp_mean_c": 18.52,
+          "pm2_5_mean_ugm3": 5.22,
+          "european_aqi_max": 35.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 28.8,
+          "temp_mean_c": 22.24,
+          "pm2_5_mean_ugm3": 7.25,
+          "european_aqi_max": 52.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 31.1,
+          "temp_mean_c": 24.95,
+          "pm2_5_mean_ugm3": 8.28,
+          "european_aqi_max": 64.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 24.4,
+          "temp_mean_c": 20.88,
+          "pm2_5_mean_ugm3": 5.87,
+          "european_aqi_max": 32.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 19.2,
+          "temp_mean_c": 16.51,
+          "pm2_5_mean_ugm3": 4.67,
+          "european_aqi_max": 27.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 21.6,
+          "temp_mean_c": 17.89,
+          "pm2_5_mean_ugm3": 3.87,
+          "european_aqi_max": 29.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 23.4,
+          "temp_mean_c": 18.33,
+          "pm2_5_mean_ugm3": 3.52,
+          "european_aqi_max": 28.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 18.7,
+          "temp_mean_c": 15.17,
+          "pm2_5_mean_ugm3": 3.81,
+          "european_aqi_max": 24.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 18.6,
+          "temp_mean_c": 16.22,
+          "pm2_5_mean_ugm3": 4.05,
+          "european_aqi_max": 21.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 23.4,
+          "temp_mean_c": 18.94,
+          "pm2_5_mean_ugm3": 5.9,
+          "european_aqi_max": 35.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 25.9,
+          "temp_mean_c": 20.88,
+          "pm2_5_mean_ugm3": 8.33,
+          "european_aqi_max": 47.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        }
+      ]
+    },
+    {
+      "city_id": "warsaw-pl",
+      "city_name": "Warsaw",
+      "country_code": "PL",
+      "country_name": "Poland",
+      "nuts2_code": "PL91",
+      "temp_max_peak_c": 35.7,
+      "temp_mean_c": 19.75,
+      "pm2_5_mean_ugm3": 6.97,
+      "european_aqi_max": 71.0,
+      "alert_days": 8,
+      "daily": [
+        {
+          "date": "2025-07-01",
+          "temp_max_c": 25.8,
+          "temp_mean_c": 18.98,
+          "pm2_5_mean_ugm3": 5.56,
+          "european_aqi_max": 32.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-02",
+          "temp_max_c": 31.2,
+          "temp_mean_c": 24.15,
+          "pm2_5_mean_ugm3": 10.8,
+          "european_aqi_max": 67.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-03",
+          "temp_max_c": 35.7,
+          "temp_mean_c": 26.18,
+          "pm2_5_mean_ugm3": 7.1,
+          "european_aqi_max": 71.0,
+          "thermal_band": "EXTREME_HEAT",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-04",
+          "temp_max_c": 23.6,
+          "temp_mean_c": 18.88,
+          "pm2_5_mean_ugm3": 5.15,
+          "european_aqi_max": 34.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-05",
+          "temp_max_c": 27.1,
+          "temp_mean_c": 21.17,
+          "pm2_5_mean_ugm3": 7.49,
+          "european_aqi_max": 45.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-06",
+          "temp_max_c": 31.3,
+          "temp_mean_c": 25.55,
+          "pm2_5_mean_ugm3": 7.9,
+          "european_aqi_max": 65.0,
+          "thermal_band": "HEAT_ADVISORY",
+          "aqi_band": "POOR_AQI"
+        },
+        {
+          "date": "2025-07-07",
+          "temp_max_c": 23.9,
+          "temp_mean_c": 20.57,
+          "pm2_5_mean_ugm3": 8.32,
+          "european_aqi_max": 51.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-08",
+          "temp_max_c": 25.1,
+          "temp_mean_c": 18.85,
+          "pm2_5_mean_ugm3": 8.42,
+          "european_aqi_max": 49.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-09",
+          "temp_max_c": 16.5,
+          "temp_mean_c": 15.27,
+          "pm2_5_mean_ugm3": 3.9,
+          "european_aqi_max": 27.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-10",
+          "temp_max_c": 20.3,
+          "temp_mean_c": 16.28,
+          "pm2_5_mean_ugm3": 3.77,
+          "european_aqi_max": 26.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-11",
+          "temp_max_c": 17.3,
+          "temp_mean_c": 15.06,
+          "pm2_5_mean_ugm3": 4.09,
+          "european_aqi_max": 25.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-12",
+          "temp_max_c": 19.2,
+          "temp_mean_c": 16.04,
+          "pm2_5_mean_ugm3": 6.81,
+          "european_aqi_max": 36.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "GOOD_AQI"
+        },
+        {
+          "date": "2025-07-13",
+          "temp_max_c": 23.7,
+          "temp_mean_c": 19.52,
+          "pm2_5_mean_ugm3": 6.93,
+          "european_aqi_max": 40.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "MODERATE_AQI"
+        },
+        {
+          "date": "2025-07-14",
+          "temp_max_c": 24.3,
+          "temp_mean_c": 20.07,
+          "pm2_5_mean_ugm3": 11.4,
+          "european_aqi_max": 62.0,
+          "thermal_band": "NORMAL",
+          "aqi_band": "POOR_AQI"
+        }
+      ]
+    }
+  ],
+  "lineage": [
+    {
+      "id": "bronze",
+      "layer": "Bronze",
+      "engine": "Open-Meteo -> Partitioned JSONL",
+      "rows": 4032,
+      "contract": "dt=YYYY-MM-DD/country=XX"
+    },
+    {
+      "id": "silver",
+      "layer": "Silver",
+      "engine": "PySpark 4 + Iceberg v2 Schema",
+      "rows": 4032,
+      "contract": "StructType + Dedupe + Bounds"
+    },
+    {
+      "id": "quarantine",
+      "layer": "Quarantine",
+      "engine": "PySpark Dead-Letter Table",
+      "rows": 0,
+      "contract": "Isolates out-of-range rows"
+    },
+    {
+      "id": "staging",
+      "layer": "dbt Staging",
+      "engine": "stg_silver_observations (DuckDB)",
+      "rows": 4032,
+      "contract": "Typed SQL view over Silver"
+    },
+    {
+      "id": "gold_fact",
+      "layer": "Gold Fact",
+      "engine": "fct_eu_climate_daily + dim_region",
+      "rows": 168,
+      "contract": "22/22 dbt tests passed"
+    },
+    {
+      "id": "gold_alerts",
+      "layer": "Gold Mart",
+      "engine": "mart_heat_pollution_alerts",
+      "rows": 108,
+      "contract": "Heat >= 28\u00b0C or WHO PM2.5/AQI"
+    }
+  ]
+}

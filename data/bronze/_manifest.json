@@ -1,0 +1,9 @@
+{
+  "source": "Open-Meteo ERA5 Archive & European Air Quality API",
+  "start_date": "2025-07-01",
+  "end_date": "2025-07-14",
+  "regions_count": 12,
+  "partitions_written": 112,
+  "bronze_rows": 4032,
+  "generated_at_utc": "2026-12-08T15:00:54.377455+00:00"
+}

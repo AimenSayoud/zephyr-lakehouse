@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_region
+    description: "NUTS-2 European metropolitan dimension table."
+    columns:
+      - name: city_id
+        data_tests:
+          - unique
+          - not_null
+      - name: country_code
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["NL", "DE", "PL", "FR", "BE", "AT", "CH", "LU"]
+
+  - name: dim_date
+    description: "Calendar dimension derived from observed Silver climate partitions."
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_eu_climate_daily
+    description: "Gold star-schema daily fact table joining European weather & air-quality telemetry."
+    columns:
+      - name: climate_daily_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: city_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_region')
+              field: city_id
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: thermal_stress_band
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["NORMAL", "HEAT_ADVISORY", "EXTREME_HEAT"]
+      - name: air_quality_band
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["GOOD_AQI", "MODERATE_AQI", "POOR_AQI"]
+
+  - name: mart_heat_pollution_alerts
+    description: "Actionable Gold mart flagging European heatwave and air-quality episodes."
+    columns:
+      - name: climate_daily_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: alert_severity
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["COMPOUND_HEAT_AQI", "EXTREME_HEAT_ALERT", "POOR_AIR_QUALITY_ALERT", "ADVISORY"]
